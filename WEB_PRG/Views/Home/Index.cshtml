@@ -1,0 +1,92 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Bestellformular</title>
+    <style>
+        /* Basis-Styling für bessere Lesbarkeit */
+        input {
+            margin-bottom: 0.5em;
+            padding: 0.3em;
+        }
+        .container {
+            width: 90%;
+            margin: auto;
+            background-color: antiquewhite;
+            padding: 1em;
+            border-radius: 0.8em;
+        }
+        .success-message {
+            margin-top: 1em;
+            padding: 1em;
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 0.4em;
+            color: #155724;
+        }
+        .warning {
+            margin-top: 1em;
+            padding: 0.5em;
+            background-color: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 0.4em;
+            color: #856404;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Bestellung</h1>
+
+        @*
+            ====================================================================
+            Das Formular - VERWUNDBAR ohne Anti-Forgery-Token!
+            ====================================================================
+            
+            SCHUTZ SCHRITT 2: @Html.AntiForgeryToken() nach <form> einfügen:
+            
+            <form method="post">
+                @Html.AntiForgeryToken()
+                ...
+            </form>
+            
+            Das Token wird als verstecktes Feld eingefügt und mit einem
+            Cookie verglichen. Nur wenn beide übereinstimmen, wird der
+            Request akzeptiert.
+        *@
+
+        <form method="post">
+       
+            @Html.AntiForgeryToken()
+            <input type="text" name="AID" placeholder="z.B. 123456" />
+            Artikel ID
+            <br />
+
+            <input type="text" name="Pieces" placeholder="z.B. 987654" />
+            Menge
+            <br />
+
+      
+            <input type="submit" value="bestellen" />
+        </form>
+
+        @* Anzeige nach erfolgreicher "Überweisung" *@
+        @{
+            if (TempData["Pieces"] != null && TempData["AID"] != null)
+            {
+                <div class="success-message">
+                    <strong>Bestellung erfolgreich!</strong><br />
+                    Es wurden <strong>@TempData["Pieces"] </strong> Teile mit der Artikel ID <strong>@TempData["AID"]</strong> bestellt.
+                </div>
+            }
+        }
+
+   
+    </div>
+</body>
+</html>
